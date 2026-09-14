@@ -1,43 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>First on 玉墨</title>
-    <link>https://github.com/alonepwn123/yumo/categories/first/</link>
-    <description>Recent content from 玉墨</description>
-    <generator>Hugo</generator>
-    <language>zh-CN</language>
-    
-    <managingEditor>3599951589@qq.com (yumo)</managingEditor>
-    <webMaster>3599951589@qq.com (yumo)</webMaster>
-    
-    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
-    
-    <lastBuildDate>Fri, 11 Sep 2026 15:13:05 +0800</lastBuildDate>
-    
-    
-    <atom:link href="https://github.com/alonepwn123/yumo/categories/first/index.xml" rel="self" type="application/rss&#43;xml" />
-    
-
-    
-    
-
-    <item>
-      <title>First</title>
-      <link>https://github.com/alonepwn123/yumo/post/first/</link>
-      <pubDate>Fri, 11 Sep 2026 15:13:05 &#43;0800</pubDate>
-      <author>3599951589@qq.com (yumo)</author>
-      <guid>https://github.com/alonepwn123/yumo/post/first/</guid>
-      <description>
-        <![CDATA[<h1>First</h1><p>作者：yumo（3599951589@qq.com）</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>First on 玉墨</title><link>https://alonepwn123.github.io/yumo/categories/first/</link><description>Recent content from 玉墨</description><generator>Hugo</generator><language>zh-CN</language><managingEditor>3599951589@qq.com (yumo)</managingEditor><webMaster>3599951589@qq.com (yumo)</webMaster><copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright><lastBuildDate>Fri, 11 Sep 2026 15:13:05 +0800</lastBuildDate><atom:link href="https://alonepwn123.github.io/yumo/categories/first/index.xml" rel="self" type="application/rss+xml"/><item><title>First</title><link>https://alonepwn123.github.io/yumo/post/first/</link><pubDate>Fri, 11 Sep 2026 15:13:05 +0800</pubDate><author>3599951589@qq.com (yumo)</author><guid>https://alonepwn123.github.io/yumo/post/first/</guid><description>
+<![CDATA[<h1>First</h1><p>作者：yumo（3599951589@qq.com）</p>
         
           <p>正文从这里开始写……</p>
         
-        <hr><p>本文2026-09-11首发于<a href='https://github.com/alonepwn123/yumo/'>玉墨</a>，最后修改于2026-09-11</p>]]>
-      </description>
-      
-        <category>first</category>
-      
-    </item>
-    
-  </channel>
-</rss>
+        <hr><p>本文2026-09-11首发于<a href='https://alonepwn123.github.io/yumo/'>玉墨</a>，最后修改于2026-09-11</p>]]></description><category>first</category></item></channel></rss>
