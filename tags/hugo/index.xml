@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Hugo on 玉墨</title>
+    <link>https://github.com/alonepwn123/yumo/tags/hugo/</link>
+    <description>Recent content from 玉墨</description>
+    <generator>Hugo</generator>
+    <language>zh-CN</language>
+    
+    <managingEditor>3599951589@qq.com (yumo)</managingEditor>
+    <webMaster>3599951589@qq.com (yumo)</webMaster>
+    
+    <copyright>本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！</copyright>
+    
+    <lastBuildDate>Fri, 11 Sep 2026 14:00:00 +0800</lastBuildDate>
+    
+    
+    <atom:link href="https://github.com/alonepwn123/yumo/tags/hugo/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+    
+
+    <item>
+      <title>Hugo 建站踩坑记录</title>
+      <link>https://github.com/alonepwn123/yumo/post/hugo-site-notes/</link>
+      <pubDate>Fri, 11 Sep 2026 14:00:00 &#43;0800</pubDate>
+      <author>3599951589@qq.com (yumo)</author>
+      <guid>https://github.com/alonepwn123/yumo/post/hugo-site-notes/</guid>
+      <description>
+        <![CDATA[<h1>Hugo 建站踩坑记录</h1><p>作者：yumo（3599951589@qq.com）</p>
+        
+          <blockquote>
+<p>这是本站的第一篇文章。记录一下用 Hugo + hugo-theme-reimu 从零跑起来的过程 —— 每个坑都写清<strong>现象 → 原因 → 修法</strong>，方便以后再踩到时翻出来看。</p>
+</blockquote>
+        
+        <hr><p>本文2026-09-11首发于<a href='https://github.com/alonepwn123/yumo/'>玉墨</a>，最后修改于2026-09-11</p>]]>
+      </description>
+      
+        <category>建站</category>
+      
+    </item>
+    
+  </channel>
+</rss>
