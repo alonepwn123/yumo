@@ -1,1 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Categories on 玉墨</title><link>https://alonepwn123.github.io/yumo/ja/categories/</link><description>Recent content from 玉墨</description><generator>Hugo</generator><language>ja</language><managingEditor>3599951589@qq.com (yumo)</managingEditor><webMaster>3599951589@qq.com (yumo)</webMaster><copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright><atom:link href="https://alonepwn123.github.io/yumo/ja/categories/index.xml" rel="self" type="application/rss+xml"/></channel></rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Categories on 玉墨</title>
+    <link>http://127.0.0.1:13134/yumo/ja/categories/</link>
+    <description>Recent content from 玉墨</description>
+    <generator>Hugo</generator>
+    <language>ja</language>
+    
+    <managingEditor>3599951589@qq.com (yumo)</managingEditor>
+    <webMaster>3599951589@qq.com (yumo)</webMaster>
+    
+    <copyright>本ブログのすべての文書は、特に指定されていない限り、BY-NC-SAライセンスに従っています。引用の際は出典を明記してください！</copyright>
+    
+    
+    <atom:link href="http://127.0.0.1:13134/yumo/ja/categories/index.xml" rel="self" type="application/rss&#43;xml" />
+    
+
+    
+  </channel>
+</rss>
