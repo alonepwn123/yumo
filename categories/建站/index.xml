@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>建站 on 玉墨</title>
-    <link>http://127.0.0.1:13134/yumo/categories/%E5%BB%BA%E7%AB%99/</link>
+    <link>http://127.0.0.1:13135/yumo/categories/%E5%BB%BA%E7%AB%99/</link>
     <description>Recent content from 玉墨</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -15,7 +15,7 @@
     <lastBuildDate>Fri, 11 Sep 2026 14:00:00 +0800</lastBuildDate>
     
     
-    <atom:link href="http://127.0.0.1:13134/yumo/categories/%E5%BB%BA%E7%AB%99/index.xml" rel="self" type="application/rss&#43;xml" />
+    <atom:link href="http://127.0.0.1:13135/yumo/categories/%E5%BB%BA%E7%AB%99/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
     
@@ -23,10 +23,10 @@
 
     <item>
       <title>Hugo 建站踩坑记录</title>
-      <link>http://127.0.0.1:13134/yumo/post/hugo-site-notes/</link>
+      <link>http://127.0.0.1:13135/yumo/post/hugo-site-notes/</link>
       <pubDate>Fri, 11 Sep 2026 14:00:00 &#43;0800</pubDate>
       <author>3599951589@qq.com (yumo)</author>
-      <guid>http://127.0.0.1:13134/yumo/post/hugo-site-notes/</guid>
+      <guid>http://127.0.0.1:13135/yumo/post/hugo-site-notes/</guid>
       <description>
         <![CDATA[<h1>Hugo 建站踩坑记录</h1><p>作者：yumo（3599951589@qq.com）</p>
         
@@ -34,7 +34,7 @@
 <p>这是本站的第一篇文章。记录一下用 Hugo + hugo-theme-reimu 从零跑起来的过程 —— 每个坑都写清<strong>现象 → 原因 → 修法</strong>，方便以后再踩到时翻出来看。</p>
 </blockquote>
         
-        <hr><p>本文2026-09-11首发于<a href='http://127.0.0.1:13134/yumo/'>玉墨</a>，最后修改于2026-09-11</p>]]>
+        <hr><p>本文2026-09-11首发于<a href='http://127.0.0.1:13135/yumo/'>玉墨</a>，最后修改于2026-09-11</p>]]>
       </description>
       
         <category>建站</category>

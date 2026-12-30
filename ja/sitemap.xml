@@ -2,55 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://127.0.0.1:13134/yumo/ja/categories/</loc>
+    <loc>http://127.0.0.1:13135/yumo/ja/categories/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh-CN"
-                href="http://127.0.0.1:13134/yumo/categories/"
+                href="http://127.0.0.1:13135/yumo/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://127.0.0.1:13134/yumo/en/categories/"
+                href="http://127.0.0.1:13135/yumo/en/categories/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="ja"
-                href="http://127.0.0.1:13134/yumo/ja/categories/"
+                href="http://127.0.0.1:13135/yumo/ja/categories/"
                 />
   </url><url>
-    <loc>http://127.0.0.1:13134/yumo/ja/tags/</loc>
+    <loc>http://127.0.0.1:13135/yumo/ja/tags/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh-CN"
-                href="http://127.0.0.1:13134/yumo/tags/"
+                href="http://127.0.0.1:13135/yumo/tags/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://127.0.0.1:13134/yumo/en/tags/"
+                href="http://127.0.0.1:13135/yumo/en/tags/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="ja"
-                href="http://127.0.0.1:13134/yumo/ja/tags/"
+                href="http://127.0.0.1:13135/yumo/ja/tags/"
                 />
   </url><url>
-    <loc>http://127.0.0.1:13134/yumo/ja/</loc>
+    <loc>http://127.0.0.1:13135/yumo/ja/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="zh-CN"
-                href="http://127.0.0.1:13134/yumo/"
+                href="http://127.0.0.1:13135/yumo/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="http://127.0.0.1:13134/yumo/en/"
+                href="http://127.0.0.1:13135/yumo/en/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="ja"
-                href="http://127.0.0.1:13134/yumo/ja/"
+                href="http://127.0.0.1:13135/yumo/ja/"
                 />
   </url>
 </urlset>

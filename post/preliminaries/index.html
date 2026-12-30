@@ -2,15 +2,15 @@
 <html
   lang="zh-CN"data-theme-mode="auto"
 >
-  <head><script src="/yumo/livereload.js?mindelay=10&amp;v=2&amp;port=13134&amp;path=yumo/livereload" data-no-instant defer></script><meta charset="utf-8" />
+  <head><script src="/yumo/livereload.js?mindelay=10&amp;v=2&amp;port=13135&amp;path=yumo/livereload" data-no-instant defer></script><meta charset="utf-8" />
 <meta
   name="viewport"
   content="width=device-width, initial-scale=1, shrink-to-fit=no"
 /><title>
   预备知识 | yumo
 </title>
-<meta name="description" content="PyTorch 张量、运算、广播机制、索引切片与数据预处理学习笔记"/><script>
-  window.siteConfig = JSON.parse("{\"anchor\":{\"auto\":{\"enable\":false,\"length\":60},\"explicit\":{\"enable\":false,\"marker\":\"{#anchor-\",\"prefix\":\"anchor-\"}},\"anchor_icon\":null,\"base\":\"http://127.0.0.1:13134/yumo/\",\"clipboard\":{\"copyright\":{\"count\":50,\"enable\":false,\"license_type\":\"by-nc-sa\"},\"fail\":{\"en\":\"Copy failed (ﾟ⊿ﾟ)ﾂ\",\"ja\":\"コピー失敗 (ﾟ⊿ﾟ)ﾂ\",\"pt-br\":\"Falha ao copiar (ﾟ⊿ﾟ)ﾂ\",\"zh-cn\":\"复制失败 (ﾟ⊿ﾟ)ﾂ\",\"zh-tw\":\"複製失敗 (ﾟ⊿ﾟ)ﾂ\"},\"success\":{\"en\":\"Copy successfully (*^▽^*)\",\"ja\":\"コピー成功 (*^▽^*)\",\"pt-br\":\"Copiado com sucesso (*^▽^*)\",\"zh-cn\":\"复制成功 (*^▽^*)\",\"zh-tw\":\"複製成功 (*^▽^*)\"}},\"code_block\":{\"expand\":true},\"dark_mode\":{\"button\":true,\"mode\":\"auto\"},\"i18n_languages\":[{\"label\":\"简体中文\",\"lang\":\"zh-cn\"}],\"icon_font\":\"4552607_ex15nbittbh\",\"outdate\":{\"daysago\":180,\"enable\":false,\"message\":{\"en\":\"This article was last updated on {time}. Please note that the content may no longer be applicable.\",\"ja\":\"この記事は最終更新日：{time}。記載内容が現在有効でない可能性がありますのでご注意ください。\",\"pt-br\":\"Este artigo foi atualizado pela última vez em {time}. Observe que o conteúdo pode não ser mais aplicável.\",\"zh-cn\":\"本文最后更新于 {time}，请注意文中内容可能已不适用。\",\"zh-tw\":\"本文最後更新於 {time}，請注意文中內容可能已不適用。\"}}}");
+<meta name="description" content="PyTorch 张量、数据预处理、线性代数、微积分、自动微分与概率学习笔记"/><script>
+  window.siteConfig = JSON.parse("{\"anchor\":{\"auto\":{\"enable\":false,\"length\":60},\"explicit\":{\"enable\":false,\"marker\":\"{#anchor-\",\"prefix\":\"anchor-\"}},\"anchor_icon\":null,\"base\":\"http://127.0.0.1:13135/yumo/\",\"clipboard\":{\"copyright\":{\"count\":50,\"enable\":false,\"license_type\":\"by-nc-sa\"},\"fail\":{\"en\":\"Copy failed (ﾟ⊿ﾟ)ﾂ\",\"ja\":\"コピー失敗 (ﾟ⊿ﾟ)ﾂ\",\"pt-br\":\"Falha ao copiar (ﾟ⊿ﾟ)ﾂ\",\"zh-cn\":\"复制失败 (ﾟ⊿ﾟ)ﾂ\",\"zh-tw\":\"複製失敗 (ﾟ⊿ﾟ)ﾂ\"},\"success\":{\"en\":\"Copy successfully (*^▽^*)\",\"ja\":\"コピー成功 (*^▽^*)\",\"pt-br\":\"Copiado com sucesso (*^▽^*)\",\"zh-cn\":\"复制成功 (*^▽^*)\",\"zh-tw\":\"複製成功 (*^▽^*)\"}},\"code_block\":{\"expand\":true},\"dark_mode\":{\"button\":true,\"mode\":\"auto\"},\"i18n_languages\":[{\"label\":\"简体中文\",\"lang\":\"zh-cn\"}],\"icon_font\":\"4552607_ex15nbittbh\",\"outdate\":{\"daysago\":180,\"enable\":false,\"message\":{\"en\":\"This article was last updated on {time}. Please note that the content may no longer be applicable.\",\"ja\":\"この記事は最終更新日：{time}。記載内容が現在有効でない可能性がありますのでご注意ください。\",\"pt-br\":\"Este artigo foi atualizado pela última vez em {time}. Observe que o conteúdo pode não ser mais aplicável.\",\"zh-cn\":\"本文最后更新于 {time}，请注意文中内容可能已不适用。\",\"zh-tw\":\"本文最後更新於 {time}，請注意文中內容可能已不適用。\"}}}");
   
 </script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,17 +35,17 @@
   <meta property="og:title" content="预备知识 | yumo" />
   <meta
     property="og:description"
-    content="PyTorch 张量、运算、广播机制、索引切片与数据预处理学习笔记"
+    content="PyTorch 张量、数据预处理、线性代数、微积分、自动微分与概率学习笔记"
   />
-  <meta property="og:url" content="http://127.0.0.1:13134/yumo/post/preliminaries/" />
+  <meta property="og:url" content="http://127.0.0.1:13135/yumo/post/preliminaries/" />
   <meta
     property="og:site_name"
     content="玉墨"
   />
-  <meta property="og:image" content="http://127.0.0.1:13134/yumo/images/banner.webp" />
+  <meta property="og:image" content="http://127.0.0.1:13135/yumo/images/banner.webp" />
   <meta property="article:author" content="yumo" />
   <meta property="article:published_time" content="2026-12-17T21:39:00&#43;08:00" />
-  <meta property="article:modified_time" content="2026-12-17T21:39:00&#43;08:00" /><meta property="article:tag" content="PyTorch, 张量, 数据预处理" /><meta name="twitter:card" content="summary" /><meta name="twitter:image" content="http://127.0.0.1:13134/yumo/images/banner.webp" />
+  <meta property="article:modified_time" content="2026-12-30T13:43:00&#43;08:00" /><meta property="article:tag" content="PyTorch, 张量, 线性代数, 自动微分, 概率" /><meta name="twitter:card" content="summary" /><meta name="twitter:image" content="http://127.0.0.1:13135/yumo/images/banner.webp" />
 <link rel="shortcut icon" href="/yumo/favicon.ico"><link rel="stylesheet" href="/yumo/css/main.css" /><link
     rel="preload"
     as="style"
@@ -191,7 +191,7 @@
           <ol>
             <li><a href="#211-创建张量">2.1.1 创建张量</a></li>
             <li><a href="#212-运算符">2.1.2 运算符</a></li>
-            <li><a href="#213-广播机制">2.1.3 广播机制</a></li>
+            <li><a href="#广播机制">广播机制</a></li>
             <li><a href="#214-索引和切片">2.1.4 索引和切片</a></li>
             <li><a href="#215-节省内存">2.1.5 节省内存</a></li>
             <li><a href="#216-转换为其他-python-对象">2.1.6 转换为其他 Python 对象</a></li>
@@ -202,6 +202,70 @@
             <li><a href="#221-创建人工数据集">2.2.1 创建人工数据集</a></li>
             <li><a href="#222-处理缺失值">2.2.2 处理缺失值</a></li>
             <li><a href="#223-转换为张量格式">2.2.3 转换为张量格式</a></li>
+          </ol>
+        </li>
+        <li><a href="#23-线性代数">2.3 线性代数</a>
+          <ol>
+            <li><a href="#231-标量">2.3.1 标量</a></li>
+            <li><a href="#232-向量">2.3.2 向量</a>
+              <ol>
+                <li><a href="#长度维度和形状">长度、维度和形状</a></li>
+              </ol>
+            </li>
+            <li><a href="#233-矩阵">2.3.3 矩阵</a></li>
+            <li><a href="#234-张量">2.3.4 张量</a></li>
+            <li><a href="#235-张量算法的基本性质">2.3.5 张量算法的基本性质</a></li>
+            <li><a href="#236-降维">2.3.6 降维</a>
+              <ol>
+                <li><a href="#非降维求和">非降维求和</a></li>
+              </ol>
+            </li>
+            <li><a href="#237-点积">2.3.7 点积</a></li>
+            <li><a href="#238-矩阵-向量积">2.3.8 矩阵-向量积</a></li>
+            <li><a href="#239-矩阵-矩阵乘法">2.3.9 矩阵-矩阵乘法</a></li>
+            <li><a href="#2310-范数">2.3.10 范数</a>
+              <ol>
+                <li><a href="#l2-范数">L2 范数</a></li>
+                <li><a href="#l1-范数">L1 范数</a></li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li><a href="#24-微积分">2.4 微积分</a>
+          <ol>
+            <li><a href="#241-导数和微分">2.4.1 导数和微分</a>
+              <ol>
+                <li><a href="#做一个画图工具">做一个画图工具</a></li>
+              </ol>
+            </li>
+            <li><a href="#243-梯度">2.4.3 梯度</a></li>
+          </ol>
+        </li>
+        <li><a href="#25-自动微分">2.5 自动微分</a>
+          <ol>
+            <li><a href="#252-非标量变量的反向传播">2.5.2 非标量变量的反向传播</a></li>
+            <li><a href="#253-分离计算">2.5.3 分离计算</a></li>
+            <li><a href="#254-python-控制流的梯度计算">2.5.4 Python 控制流的梯度计算</a></li>
+          </ol>
+        </li>
+        <li><a href="#26-概率">2.6 概率</a>
+          <ol>
+            <li><a href="#261-基本概率论">2.6.1 基本概率论</a>
+              <ol>
+                <li><a href="#概率论公理">概率论公理</a></li>
+                <li><a href="#随机变量">随机变量</a></li>
+              </ol>
+            </li>
+            <li><a href="#262-处理多个随机变量">2.6.2 处理多个随机变量</a>
+              <ol>
+                <li><a href="#联合概率">联合概率</a></li>
+                <li><a href="#条件概率">条件概率</a></li>
+                <li><a href="#贝叶斯定理">贝叶斯定理</a></li>
+                <li><a href="#边际化">边际化</a></li>
+                <li><a href="#独立性">独立性</a></li>
+              </ol>
+            </li>
+            <li><a href="#271-查找模块中的所有函数和类">2.7.1 查找模块中的所有函数和类</a></li>
           </ol>
         </li>
       </ol>
@@ -231,7 +295,7 @@
   </a>
   <a class="sidebar-state-tag" href="/yumo/tags/" aria-label="sidebar-state-tag-link">
     <div>标签</div>
-    <div class="sidebar-state-number">6</div>
+    <div class="sidebar-state-number">8</div>
   </a>
 </div>
 <div class="sidebar-social" ></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
@@ -281,11 +345,11 @@
       >2026-12-17</time
     >
     <time style="display: none;" id="post-update-time"
-      >2026-12-17</time
+      >2026-12-30</time
     >
   </span></div>
 </div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><blockquote>
-<p>深度学习入门笔记：PyTorch 张量的创建与运算、广播机制、索引切片、内存复用，以及用 pandas 做数据预处理。</p>
+<p>深度学习入门笔记：PyTorch 张量与数据预处理，以及线性代数、微积分、自动微分和概率等预备知识。</p>
 </blockquote>
 <h2 id="21-张量">
 <a class="header-anchor" href="#21-%e5%bc%a0%e9%87%8f"></a>
@@ -302,7 +366,7 @@
 <h3 id="211-创建张量">
 <a class="header-anchor" href="#211-%e5%88%9b%e5%bb%ba%e5%bc%a0%e9%87%8f"></a>
 2.1.1 创建张量
-</h3><p>想要改变一个张量的形状而不改变元素数量和元素值，可以调用 <code>reshape</code> 函数：</p>
+</h3><p>想要改变一个张量的形状而不改变元素数量和元素值，可以调用 <code>reshape</code> 函数。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">X</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[0, 1, 2, 3, 4],
@@ -366,21 +430,20 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
 </span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 </span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
 </span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl"><span class="n">z0</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="n">z1</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">z0</span><span class="p">,</span> <span class="n">z1</span><span class="p">)</span>
-</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[ 0.,  1.,  2.,  3.],
+</span></span><span class="line"><span class="cl"><span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">(tensor([[ 0.,  1.,  2.,  3.],
 </span></span><span class="line"><span class="cl">        [ 4.,  5.,  6.,  7.],
 </span></span><span class="line"><span class="cl">        [ 8.,  9., 10., 11.],
 </span></span><span class="line"><span class="cl">        [ 2.,  1.,  4.,  3.],
 </span></span><span class="line"><span class="cl">        [ 1.,  2.,  0.,  4.],
-</span></span><span class="line"><span class="cl">        [ 4.,  3.,  2.,  1.]]) tensor([[ 0.,  1.,  2.,  3.,  2.,  1.,  4.,  3.],
+</span></span><span class="line"><span class="cl">        [ 4.,  3.,  2.,  1.]]), tensor([[ 0.,  1.,  2.,  3.,  2.,  1.,  4.,  3.],
 </span></span><span class="line"><span class="cl">        [ 4.,  5.,  6.,  7.,  1.,  2.,  0.,  4.],
-</span></span><span class="line"><span class="cl">        [ 8.,  9., 10., 11.,  4.,  3.,  2.,  1.]])
+</span></span><span class="line"><span class="cl">        [ 8.,  9., 10., 11.,  4.,  3.,  2.,  1.]]))
 </span></span></code></pre></div><p>代码解释：</p>
 <ul>
 <li><code>x</code> 生成 12 个数；</li>
-<li><code>dtype=torch.float32</code> 指定数据形式；</li>
+<li><code>dtype=torch.float32</code> 指定数据类型；</li>
 <li><code>.reshape(3, 4)</code> 将 12 个数组成二维数组；</li>
 <li><code>torch.cat((x, y), dim=0)</code> 在轴 0 上拼接，也就是行与行相加；</li>
 <li><code>torch.cat((x, y), dim=1)</code> 在轴 1 上拼接，也就是列与列相加。</li>
@@ -396,9 +459,9 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
 </span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[False, False, False, False],
 </span></span><span class="line"><span class="cl">        [ True,  True,  True,  True],
 </span></span><span class="line"><span class="cl">        [ True,  True,  True,  True]])
-</span></span></code></pre></div><h3 id="213-广播机制">
-<a class="header-anchor" href="#213-%e5%b9%bf%e6%92%ad%e6%9c%ba%e5%88%b6"></a>
-2.1.3 广播机制
+</span></span></code></pre></div><h3 id="广播机制">
+<a class="header-anchor" href="#%e5%b9%bf%e6%92%ad%e6%9c%ba%e5%88%b6"></a>
+广播机制
 </h3><p>广播机制的执行分为两步：</p>
 <ol>
 <li>通过适当复制元素来扩展一个或两个数组，以便在转换之后，两个张量具有相同的形状；</li>
@@ -485,7 +548,7 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
 </span></span><span class="line"><span class="cl">1       2.0   NaN
 </span></span><span class="line"><span class="cl">2       4.0   NaN
 </span></span><span class="line"><span class="cl">3       3.0   NaN
-</span></span></code></pre></div><p>我们将 <code>&quot;NaN&quot;</code> 视作一个类别。由于“巷子类型”只接受两种类型的类别值 <code>&quot;Pave&quot;</code> 和 <code>&quot;NaN&quot;</code>，pandas 可以自动将此列转换为两列 <code>&quot;Alley_Pave&quot;</code> 和 <code>&quot;Alley_nan&quot;</code>。巷子类型为 <code>&quot;Pave&quot;</code> 的行将 <code>&quot;Alley_Pave&quot;</code> 的值设置为 1<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
+</span></span></code></pre></div><p>我们将 <code>&quot;NaN&quot;</code> 视作一个类别。由于“巷子类型”只接受两种类型的类别值 <code>&quot;Pave&quot;</code> 和 <code>&quot;NaN&quot;</code>，pandas 可以自动将此列转换为两列 <code>&quot;Alley_Pave&quot;</code> 和 <code>&quot;Alley_nan&quot;</code>。巷子类型为 <code>&quot;Pave&quot;</code> 的行在 <code>&quot;Alley_Pave&quot;</code> 列上的值为 1，否则为 0<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>。</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">inputs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">dummy_na</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">&#39;uint8&#39;</span><span class="p">)</span>  <span class="c1"># 将分类变量转换为独热编码</span>
 </span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">inputs</span><span class="p">)</span>
 </span></span></code></pre></div><h3 id="223-转换为张量格式">
@@ -498,6 +561,372 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
 </span></span><span class="line"><span class="cl">        [2., 0., 1.],
 </span></span><span class="line"><span class="cl">        [4., 0., 1.],
 </span></span><span class="line"><span class="cl">        [3., 0., 1.]], dtype=torch.float64) tensor([127500, 106000, 178100, 140000])
+</span></span></code></pre></div><h2 id="23-线性代数">
+<a class="header-anchor" href="#23-%e7%ba%bf%e6%80%a7%e4%bb%a3%e6%95%b0"></a>
+2.3 线性代数
+</h2><h3 id="231-标量">
+<a class="header-anchor" href="#231-%e6%a0%87%e9%87%8f"></a>
+2.3.1 标量
+</h3><p>标量是一个数，例如 3。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">3.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor(5.)
+</span></span></code></pre></div><h3 id="232-向量">
+<a class="header-anchor" href="#232-%e5%90%91%e9%87%8f"></a>
+2.3.2 向量
+</h3><p>向量可以被视为标量值组成的列表。人们通过一维张量表示向量。一般来说，张量可以具有任意长度，取决于机器的内存限制。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([0, 1, 2, 3, 4, 5])
+</span></span></code></pre></div><h4 id="长度维度和形状">
+<a class="header-anchor" href="#%e9%95%bf%e5%ba%a6%e7%bb%b4%e5%ba%a6%e5%92%8c%e5%bd%a2%e7%8a%b6"></a>
+长度、维度和形状
+</h4><p>向量的长度通常被称为向量的维度。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+</span></span></code></pre></div><p>当用张量表示一个向量（只有一个轴）时，我们也可以通过 <code>.shape</code> 属性访问向量的长度。形状是一个元素组，列出张量沿着每个轴的长度。对于只有一个轴的张量，形状只有一个元素。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="233-矩阵">
+<a class="header-anchor" href="#233-%e7%9f%a9%e9%98%b5"></a>
+2.3.3 矩阵
+</h3><p>正如向量将标量从零阶推广到一阶，矩阵将向量从一阶推广到二阶。矩阵通常用粗体、大写字母表示，在代码中表示为具有两个轴的张量。</p>
+<p><img src="../../images/deep-learning/matrix.png" alt="矩阵示意图"></p>
+<p>我们可以简单地使用矩阵 $\mathbf{A}$ 的小写字母加下标 $\mathbf{a}_{ij}$ 来引用 $[\mathbf{A}]_{ij}$。为了表示起来简单，只有在必要时才会在索引之间插入逗号。</p>
+<p>当我们交换矩阵的行和列时，结果称为矩阵的<strong>转置</strong>。通常用 $\mathbf{a}^\top$ 来表示矩阵的转置。如果 $\mathbf{B}=\mathbf{A}^\top$，则对于任意 $i$ 和 $j$，都有 $\mathbf{b}_{ij}=\mathbf{a}_{ji}$。因此，一个 $n\times m$ 矩阵的转置是一个 $m\times n$ 矩阵：</p>
+<p><img src="../../images/deep-learning/transpose.png" alt="矩阵转置示意图"></p>
+<p>如果矩阵 $\mathbf{A}$ 满足 $\mathbf{A}=\mathbf{A}^\top$，则称它为<strong>对称矩阵</strong>。</p>
+<h3 id="234-张量">
+<a class="header-anchor" href="#234-%e5%bc%a0%e9%87%8f"></a>
+2.3.4 张量
+</h3><p>就像向量是标量的推广、矩阵是向量的推广一样，我们可以构建具有更多轴的数据结构。张量是描述具有任意数量轴的 $n$ 维数组的通用方法，例如，向量是一阶张量，矩阵是二阶张量。</p>
+<p>当我们开始处理图像时，张量会变得更加重要。图像以 $n$ 维数组形式出现，其中三个轴对应于高度、宽度，以及一个通道轴，用于表示颜色通道。</p>
+<h3 id="235-张量算法的基本性质">
+<a class="header-anchor" href="#235-%e5%bc%a0%e9%87%8f%e7%ae%97%e6%b3%95%e7%9a%84%e5%9f%ba%e6%9c%ac%e6%80%a7%e8%b4%a8"></a>
+2.3.5 张量算法的基本性质
+</h3><p>标量、向量、矩阵和任意数量轴的张量有一些实用的性质。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">B</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">A</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[ 0.,  1.,  2.,  3.],
+</span></span><span class="line"><span class="cl">        [ 4.,  5.,  6.,  7.],
+</span></span><span class="line"><span class="cl">        [ 8.,  9., 10., 11.],
+</span></span><span class="line"><span class="cl">        [12., 13., 14., 15.],
+</span></span><span class="line"><span class="cl">        [16., 17., 18., 19.]])
+</span></span><span class="line"><span class="cl">tensor([[ 0.,  2.,  4.,  6.],
+</span></span><span class="line"><span class="cl">        [ 8., 10., 12., 14.],
+</span></span><span class="line"><span class="cl">        [16., 18., 20., 22.],
+</span></span><span class="line"><span class="cl">        [24., 26., 28., 30.],
+</span></span><span class="line"><span class="cl">        [32., 34., 36., 38.]])
+</span></span></code></pre></div><p>将张量乘以或加上一个标量不会改变张量的形状，其中张量的每个元素都将与标量相加或相乘。</p>
+<h3 id="236-降维">
+<a class="header-anchor" href="#236-%e9%99%8d%e7%bb%b4"></a>
+2.3.6 降维
+</h3><p>我们可以对任意张量进行的一个有用的操作是计算其元素的和。数学中可以用求和符号 $\sum$ 表示求和。为了表示长度为 $d$ 的向量中元素的总和，可以记为 $\sum_{i=1}^{d} x_i$。在代码中可以调用计算求和的函数：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([0., 1., 2., 3.])
+</span></span><span class="line"><span class="cl">tensor(6.)
+</span></span></code></pre></div><p>在默认情况下，调用求和函数会沿所有的轴降低张量的维度，使它变为一个标量。</p>
+<p>我们还可以指定张量沿哪一个轴来通过求和降低维度。以矩阵为例，为了通过求和所有行的元素来降维，可以在调用函数时指定 <code>axis=0</code>。由于输入矩阵沿 0 轴降维以生成输出向量，因此输入轴 0 的维数在输出形状中消失。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">A_sum_axis1</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span></span></code></pre></div><p>一个与求和相关的量是平均值。我们通过将总和除以元素总数来计算平均值。在代码中，我们可以调用函数来计算任意形状张量的平均值。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;</span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">A</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor(9.5000)
+</span></span></code></pre></div><h4 id="非降维求和">
+<a class="header-anchor" href="#%e9%9d%9e%e9%99%8d%e7%bb%b4%e6%b1%82%e5%92%8c"></a>
+非降维求和
+</h4><p>有时，在调用函数来计算总和或均值时保持轴数不变会很有用，这时可以结合广播机制使用非降维求和。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">sum_A</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span></code></pre></div><p>如果我们想沿某个轴计算 <code>A</code> 元素的累积总和，比如 <code>axis=0</code>，可以调用 <code>cumsum</code> 函数。此函数不会沿着任何轴降低输入张量的维度。</p>
+<p><code>cumsum</code> 是累积求和。它不是只算一个总和，而是沿着某个方向一边走一边累积，每一步的结果都保留下来。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">P</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">P</span><span class="p">)</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[ 0.,  1.,  2.,  3.],
+</span></span><span class="line"><span class="cl">        [ 4.,  6.,  8., 10.],
+</span></span><span class="line"><span class="cl">        [12., 15., 18., 21.],
+</span></span><span class="line"><span class="cl">        [24., 28., 32., 36.],
+</span></span><span class="line"><span class="cl">        [40., 45., 50., 55.]])
+</span></span></code></pre></div><h3 id="237-点积">
+<a class="header-anchor" href="#237-%e7%82%b9%e7%a7%af"></a>
+2.3.7 点积
+</h3><p>给定两个向量 $\mathbf{x},\mathbf{y}\in\mathbb{R}^d$，它们的点积 $\mathbf{x}^\top\mathbf{y}$ 是相同位置的按元素乘积的和：</p>
+$$
+\mathbf{x}^\top\mathbf{y}=\sum_{i=1}^{d}\mathbf{x}_i\mathbf{y}_i
+$$<p>特别注意：唯一的要求是左边的列数等于右边矩阵的行数。</p>
+<h3 id="238-矩阵-向量积">
+<a class="header-anchor" href="#238-%e7%9f%a9%e9%98%b5-%e5%90%91%e9%87%8f%e7%a7%af"></a>
+2.3.8 矩阵-向量积
+</h3><p>$\mathbf{A}$ 的每一行都和 $\mathbf{x}$ 做一次点积，得到结果向量的一个元素。</p>
+<p>在代码中使用张量表示矩阵-向量积时，我们使用 <code>mv</code> 函数。当我们为矩阵 $\mathbf{A}$ 和向量 $\mathbf{x}$ 调用 <code>torch.mv(A, x)</code> 时，会执行矩阵-向量积。注意，<code>A</code> 的列维数（沿轴 1 的长度）必须与 <code>x</code> 的维度（其长度）相同。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl"><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">mv</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+</span></span></code></pre></div><h3 id="239-矩阵-矩阵乘法">
+<a class="header-anchor" href="#239-%e7%9f%a9%e9%98%b5-%e7%9f%a9%e9%98%b5%e4%b9%98%e6%b3%95"></a>
+2.3.9 矩阵-矩阵乘法
+</h3><p>理解矩阵-矩阵乘法时，首先需要左边的列数等于右边的行数，然后用左边的每一行与右边的每一列做点积，形成一个结果矩阵。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">A</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl"><span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">X</span><span class="p">)</span>          <span class="c1"># 写法一</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">X</span><span class="p">))</span>  <span class="c1"># 写法二</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor([[ 5,  8, 14],
+</span></span><span class="line"><span class="cl">        [14, 20, 38]])
+</span></span></code></pre></div><h3 id="2310-范数">
+<a class="header-anchor" href="#2310-%e8%8c%83%e6%95%b0"></a>
+2.3.10 范数
+</h3><p>在线性代数中，最有用的运算符之一是范数。非正式地说，向量的范数是表示一个向量有多大的概念。这里考虑的大小概念不涉及维度，而是分量的大小。</p>
+<h4 id="l2-范数">
+<a class="header-anchor" href="#l2-%e8%8c%83%e6%95%b0"></a>
+L2 范数
+</h4><p>$\mathbf{L}_2$ 范数是最常用的范数，它是勾股定理的推广：将各元素平方、相加，再开根号。</p>
+$$
+\lVert\mathbf{x}\rVert_2=\sqrt{\sum_{i=1}^{n}x_i^2}
+$$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">u</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">3.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">4.0</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">norm</span><span class="p">())</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">tensor(5.)
+</span></span></code></pre></div><h4 id="l1-范数">
+<a class="header-anchor" href="#l1-%e8%8c%83%e6%95%b0"></a>
+L1 范数
+</h4><p>$\mathbf{L}_1$ 范数表示为向量元素的绝对值之和。</p>
+<h2 id="24-微积分">
+<a class="header-anchor" href="#24-%e5%be%ae%e7%a7%af%e5%88%86"></a>
+2.4 微积分
+</h2><p>逼近法是积分的起源。</p>
+<p>在深度学习中，我们“训练”模型，不断更新它们，使它们在看到越来越多的数据时变得越来越好。通常情况下，变得更好意味着最小化一个损失函数。</p>
+<p>我们可以将拟合模型的任务分解为两个关键问题：</p>
+<ul>
+<li><strong>优化</strong>：用模型拟合观测数据的过程；</li>
+<li><strong>泛化</strong>：数学理论和实践者的智慧，能够指导我们生成出有效性超出用于训练的数据集本身的模型。</li>
+</ul>
+<h3 id="241-导数和微分">
+<a class="header-anchor" href="#241-%e5%af%bc%e6%95%b0%e5%92%8c%e5%be%ae%e5%88%86"></a>
+2.4.1 导数和微分
+</h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">matplotlib_inline</span> <span class="kn">import</span> <span class="n">backend_inline</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">numerical_limit</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">/</span> <span class="n">h</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">h</span> <span class="o">=</span> <span class="mf">0.1</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">x</span> <span class="o">=</span> <span class="n">i</span>
+</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;h=</span><span class="si">{</span><span class="n">h</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">, numerical limit=</span><span class="si">{</span><span class="n">numerical_limit</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span><span class="si">:</span><span class="s1">.5f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">h</span> <span class="o">*=</span> <span class="mf">0.1</span>
+</span></span></code></pre></div><h4 id="做一个画图工具">
+<a class="header-anchor" href="#%e5%81%9a%e4%b8%80%e4%b8%aa%e7%94%bb%e5%9b%be%e5%b7%a5%e5%85%b7"></a>
+做一个画图工具
+</h4><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">os</span>
+</span></span><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">matplotlib</span> <span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">set_figsize</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">)):</span>  <span class="c1"># @save</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 设置默认值，把大小写进 matplotlib 的全局设置</span>
+</span></span><span class="line"><span class="cl">    <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;figure.figsize&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">figsize</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">set_axes</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">xlabel</span><span class="p">,</span> <span class="n">ylabel</span><span class="p">,</span> <span class="n">xlim</span><span class="p">,</span> <span class="n">ylim</span><span class="p">,</span> <span class="n">xscale</span><span class="p">,</span> <span class="n">yscale</span><span class="p">,</span> <span class="n">legend</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 设置画图的轴标签、范围、尺度与图例</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">xlabel</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">ylabel</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="n">xscale</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="n">yscale</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">xlim</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="n">ylim</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">legend</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">axes</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">legend</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">plot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xlim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">         <span class="n">ylim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">xscale</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">yscale</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">         <span class="n">fmts</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;-&#39;</span><span class="p">,</span> <span class="s1">&#39;m--&#39;</span><span class="p">,</span> <span class="s1">&#39;g-.&#39;</span><span class="p">,</span> <span class="s1">&#39;r:&#39;</span><span class="p">),</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">         <span class="n">axes</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">legend</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">legend</span> <span class="o">=</span> <span class="p">[]</span>
+</span></span><span class="line"><span class="cl">    <span class="n">set_figsize</span><span class="p">(</span><span class="n">figsize</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="c1"># 没给画布就用当前默认画布</span>
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span> <span class="k">if</span> <span class="n">axes</span> <span class="k">else</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">def</span> <span class="nf">has_one_axis</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="p">(</span><span class="nb">hasattr</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="s2">&#34;ndim&#34;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">X</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">or</span>
+</span></span><span class="line"><span class="cl">                <span class="nb">isinstance</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">&#34;__len__&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">has_one_axis</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X</span> <span class="o">=</span> <span class="p">[</span><span class="n">X</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="n">Y</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="p">[[]]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">X</span>
+</span></span><span class="line"><span class="cl">    <span class="k">elif</span> <span class="n">has_one_axis</span><span class="p">(</span><span class="n">Y</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">Y</span> <span class="o">=</span> <span class="p">[</span><span class="n">Y</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="n">X</span> <span class="o">=</span> <span class="n">X</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="n">axes</span><span class="o">.</span><span class="n">cla</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">fmts</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">            <span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="k">else</span><span class="p">:</span>
+</span></span><span class="line"><span class="cl">            <span class="n">axes</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="n">set_axes</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">xlabel</span><span class="p">,</span> <span class="n">ylabel</span><span class="p">,</span> <span class="n">xlim</span><span class="p">,</span> <span class="n">ylim</span><span class="p">,</span> <span class="n">xscale</span><span class="p">,</span> <span class="n">yscale</span><span class="p">,</span> <span class="n">legend</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mi">3</span> <span class="o">*</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">3</span><span class="p">],</span> <span class="n">xlabel</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s1">&#39;f(x)&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">     <span class="n">legend</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;f(x)=3x^2-4x&#39;</span><span class="p">,</span> <span class="s1">&#39;tangent at x=1&#39;</span><span class="p">])</span>
+</span></span><span class="line"><span class="cl"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></span></code></pre></div><h3 id="243-梯度">
+<a class="header-anchor" href="#243-%e6%a2%af%e5%ba%a6"></a>
+2.4.3 梯度
+</h3><p>我们可以连结一个多元函数对其所有变量的偏导数，以得到该函数的<strong>梯度</strong>（gradient）向量。</p>
+<h2 id="25-自动微分">
+<a class="header-anchor" href="#25-%e8%87%aa%e5%8a%a8%e5%be%ae%e5%88%86"></a>
+2.5 自动微分
+</h2><p>自动微分可以加快求导。根据设计好的模型，系统会构建一个计算图，来跟踪计算是哪些数据通过哪些操作组合起来产生输出。自动微分使系统能够随后反向传播梯度。</p>
+<p>我们求导：</p>
+$$
+y = 2\mathbf{x}^\top\mathbf{x}
+$$<p>在计算 $y$ 关于 $\mathbf{x}$ 的梯度前，需要一个地方存储梯度，我们不会在每次对一个参数求导时都分配新的内存。</p>
+<ul>
+<li>开关：<code>requires_grad=True</code></li>
+<li>算导数：<code>y.backward()</code></li>
+<li>存梯度：<code>x.grad</code></li>
+<li>清零：<code>x.grad.zero_()</code></li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">X</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">requires_grad_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">grad</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">y</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span> <span class="o">==</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># 在默认情况下，PyTorch 会累积梯度，我们需要清除之前的值</span>
+</span></span><span class="line"><span class="cl"><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="252-非标量变量的反向传播">
+<a class="header-anchor" href="#252-%e9%9d%9e%e6%a0%87%e9%87%8f%e5%8f%98%e9%87%8f%e7%9a%84%e5%8f%8d%e5%90%91%e4%bc%a0%e6%92%ad"></a>
+2.5.2 非标量变量的反向传播
+</h3><p>当 $y$ 不是标量时，向量 $y$ 关于向量 $x$ 的导数最自然的解释是一个矩阵。对于高阶和高维的 $y$ 和 $x$，求导的结果可以是一个高阶张量。然而，虽然这些更奇特的对象确实出现在高级机器学习中（包括深度学习中），但当调用向量的反向计算时，我们通常会试图计算一批训练样本中每个组成部分的损失函数的导数。这里，我们的目的不是计算微分矩阵，而是单独计算批量中每个样本的偏导数之和。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">requires_grad</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="253-分离计算">
+<a class="header-anchor" href="#253-%e5%88%86%e7%a6%bb%e8%ae%a1%e7%ae%97"></a>
+2.5.3 分离计算
+</h3><p>我们希望将某些计算移动到记录的计算图之外。有时候你想把一个中间结果当作常数，不让梯度穿过它。</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">x</span><span class="o">.</span><span class="n">grad</span><span class="o">.</span><span class="n">zero_</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl"><span class="n">u</span> <span class="o">=</span> <span class="n">y</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">z</span> <span class="o">=</span> <span class="n">u</span> <span class="o">*</span> <span class="n">x</span>
+</span></span><span class="line"><span class="cl"><span class="n">z</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">grad</span> <span class="o">==</span> <span class="n">u</span><span class="p">)</span>
+</span></span></code></pre></div><h3 id="254-python-控制流的梯度计算">
+<a class="header-anchor" href="#254-python-%e6%8e%a7%e5%88%b6%e6%b5%81%e7%9a%84%e6%a2%af%e5%ba%a6%e8%ae%a1%e7%ae%97"></a>
+2.5.4 Python 控制流的梯度计算
+</h3><p>使用自动微分的一个好处是：即使构建函数的计算图需要通过 Python 控制流，也可以计算梯度。</p>
+<h2 id="26-概率">
+<a class="header-anchor" href="#26-%e6%a6%82%e7%8e%87"></a>
+2.6 概率
+</h2><p>简单地说，机器学习就是做出预测。</p>
+<p>在强化学习中，我们希望智能体能在一个环境中智能地行动。</p>
+<h3 id="261-基本概率论">
+<a class="header-anchor" href="#261-%e5%9f%ba%e6%9c%ac%e6%a6%82%e7%8e%87%e8%ae%ba"></a>
+2.6.1 基本概率论
+</h3><p>对于每个值，一种自然的方法是将它出现的次数除以投掷的总次数，这就是事件概率的估计值。</p>
+<p>在统计学中，我们把从概率分布中抽取样本的过程称为抽样。笼统来说，可以把分布看作对事件的概率分配。稍后我们将给出更正式的定义。将概率分配给一些离散选择的分布称为<strong>多项分布</strong>。</p>
+<p>为了抽取一个样本，即掷骰子，我们只需要传入一个概率向量。输出另一个相同长度的向量：它在索引 $i$ 处的值是采样结果中 $i$ 出现的次数。</p>
+<p><code>multinomial.Multinomial</code> 创建一个多项分布：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">torch.distributions</span> <span class="kn">import</span> <span class="n">multinomial</span>
+</span></span><span class="line"><span class="cl"><span class="kn">from</span> <span class="nn">d2l</span> <span class="kn">import</span> <span class="n">torch</span> <span class="k">as</span> <span class="n">d2l</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="n">fair_coin</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">([</span><span class="mi">6</span><span class="p">])</span> <span class="o">/</span> <span class="mi">6</span>
+</span></span><span class="line"><span class="cl"><span class="n">x</span> <span class="o">=</span> <span class="n">multinomial</span><span class="o">.</span><span class="n">Multinomial</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">fair_coin</span><span class="p">)</span><span class="o">.</span><span class="n">sample</span><span class="p">((</span><span class="mi">500</span><span class="p">,))</span>
+</span></span><span class="line"><span class="cl"><span class="n">cum_counts</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">estimates</span> <span class="o">=</span> <span class="n">cum_counts</span> <span class="o">/</span> <span class="n">cum_counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="n">estimates</span><span class="p">)</span>
+</span></span></code></pre></div><p>画图：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">set_figsize</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">6</span><span class="p">):</span>
+</span></span><span class="line"><span class="cl">    <span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">estimates</span><span class="p">[:,</span> <span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">numpy</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl">                 <span class="n">label</span><span class="o">=</span><span class="p">(</span><span class="s2">&#34;P(die=&#34;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&#34;)&#34;</span><span class="p">))</span>
+</span></span><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mf">0.167</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;dashed&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Number of samples&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Estimated Probability&#39;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl"><span class="n">d2l</span><span class="o">.</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></span></code></pre></div><h4 id="概率论公理">
+<a class="header-anchor" href="#%e6%a6%82%e7%8e%87%e8%ae%ba%e5%85%ac%e7%90%86"></a>
+概率论公理
+</h4><p>概率可以被认为是将集合映射到真实值的函数。在给定的样本空间 $S$ 中，事件 $A$ 的概率表示为 $P(A)$，满足以下属性：</p>
+<ul>
+<li>对于任意事件 $A$，概率都不会是负数，即 $P(A)\geq 0$；</li>
+<li>整个样本空间的概率为 1，即 $P(S)=1$；</li>
+<li>对于互斥事件的任意可数序列 $A_1,A_2,\ldots$，序列中任意一个事件发生的概率等于它们各自发生的概率之和，即</li>
+</ul>
+$$
+P\left(\bigcup_{i=1}^{\infty}\mathcal{A}_i\right)=\sum_{i=1}^{\infty}P(\mathcal{A}_i)
+$$<h4 id="随机变量">
+<a class="header-anchor" href="#%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f"></a>
+随机变量
+</h4><p>随机变量是一个还没确定的数：结果出来之前不知道是几，但知道可能取哪些值、各有多大概率。</p>
+<p>离散随机变量和连续随机变量之间存在微妙的区别。</p>
+<h3 id="262-处理多个随机变量">
+<a class="header-anchor" href="#262-%e5%a4%84%e7%90%86%e5%a4%9a%e4%b8%aa%e9%9a%8f%e6%9c%ba%e5%8f%98%e9%87%8f"></a>
+2.6.2 处理多个随机变量
+</h3><p>也就是处理多个随机变量。</p>
+<h4 id="联合概率">
+<a class="header-anchor" href="#%e8%81%94%e5%90%88%e6%a6%82%e7%8e%87"></a>
+联合概率
+</h4><p>$A=a$ 和 $B=b$ 同时发生的可能性不会大于 $A=a$ 或 $B=b$ 单独发生的可能性。</p>
+<h4 id="条件概率">
+<a class="header-anchor" href="#%e6%9d%a1%e4%bb%b6%e6%a6%82%e7%8e%87"></a>
+条件概率
+</h4><p>联合概率的不等式带给我们一个有趣的比率：</p>
+$$
+0\leq\frac{P(A=a,B=b)}{P(A=a)}\leq 1
+$$<p>我们称这个比率为条件概率，并用 $P(B=b\mid A=a)$ 表示它。它是 $B=b$ 的概率，前提是 $A=a$ 已经发生。</p>
+<h4 id="贝叶斯定理">
+<a class="header-anchor" href="#%e8%b4%9d%e5%8f%b6%e6%96%af%e5%ae%9a%e7%90%86"></a>
+贝叶斯定理
+</h4>$$
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}
+$$<h4 id="边际化">
+<a class="header-anchor" href="#%e8%be%b9%e9%99%85%e5%8c%96"></a>
+边际化
+</h4><p>需要求和法则，即 $B$ 的概率相当于计算 $A$ 的所有可能选择，并将所有选择的联合概率聚合在一起：</p>
+$$
+P(B)=\sum_A P(A,B)
+$$<h4 id="独立性">
+<a class="header-anchor" href="#%e7%8b%ac%e7%ab%8b%e6%80%a7"></a>
+独立性
+</h4><p>如果两个随机变量相互独立，则：</p>
+$$
+P(A,B)=P(A)P(B)
+$$<h3 id="271-查找模块中的所有函数和类">
+<a class="header-anchor" href="#271-%e6%9f%a5%e6%89%be%e6%a8%a1%e5%9d%97%e4%b8%ad%e7%9a%84%e6%89%80%e6%9c%89%e5%87%bd%e6%95%b0%e5%92%8c%e7%b1%bb"></a>
+2.7.1 查找模块中的所有函数和类
+</h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="kn">import</span> <span class="nn">torch</span>
+</span></span><span class="line"><span class="cl"><span class="nb">print</span><span class="p">(</span><span class="nb">dir</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">distributions</span><span class="p">))</span>
 </span></span></code></pre></div><div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>
@@ -507,7 +936,7 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
 </ol>
 </div></div>
     <footer class="article-footer"><blockquote class="article-copyright"><p><strong><span class="icon-user icon"></span>本文作者：</strong>yumo</p><p>
-      <strong><span class="icon-link icon"></span>本文链接：</strong><a href="http://127.0.0.1:13134/yumo/post/preliminaries/">http://127.0.0.1:13134/yumo/post/preliminaries/</a>
+      <strong><span class="icon-link icon"></span>本文链接：</strong><a href="http://127.0.0.1:13135/yumo/post/preliminaries/">http://127.0.0.1:13135/yumo/post/preliminaries/</a>
     </p><p><strong><span class="icon-pencil icon"></span>本文标题：</strong>预备知识</p><p><strong><span class="icon-calendar icon"></span>本文发布时间：</strong>2026-12-17 21:39:00</p><p>
       
       <strong><span class="icon-copyright icon"></span>本文版权：</strong>
@@ -539,9 +968,23 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
     </li><li class="article-tag-list-item" data-aos="zoom-in">
       <a
         class="article-tag-list-link"
-        href="/yumo/tags/%e6%95%b0%e6%8d%ae%e9%a2%84%e5%a4%84%e7%90%86"
+        href="/yumo/tags/%e7%ba%bf%e6%80%a7%e4%bb%a3%e6%95%b0"
         rel="tag"
-        >数据预处理</a
+        >线性代数</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/yumo/tags/%e8%87%aa%e5%8a%a8%e5%be%ae%e5%88%86"
+        rel="tag"
+        >自动微分</a
+      >
+    </li><li class="article-tag-list-item" data-aos="zoom-in">
+      <a
+        class="article-tag-list-link"
+        href="/yumo/tags/%e6%a6%82%e7%8e%87"
+        rel="tag"
+        >概率</a
       >
     </li></ul>
 </footer>
@@ -582,10 +1025,10 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
         >
       </div><div>
         <span class="icon-brush"
-          >&nbsp;3.1k</span
+          >&nbsp;6.7k</span
         >
         &nbsp;|&nbsp;
-        <span class="icon-coffee">&nbsp;00:08</span>
+        <span class="icon-coffee">&nbsp;00:16</span>
       </div><div>
         <span class="icon-eye"></span>
         <span id="busuanzi_container_site_pv"
@@ -617,7 +1060,7 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
           <ol>
             <li><a href="#211-创建张量">2.1.1 创建张量</a></li>
             <li><a href="#212-运算符">2.1.2 运算符</a></li>
-            <li><a href="#213-广播机制">2.1.3 广播机制</a></li>
+            <li><a href="#广播机制">广播机制</a></li>
             <li><a href="#214-索引和切片">2.1.4 索引和切片</a></li>
             <li><a href="#215-节省内存">2.1.5 节省内存</a></li>
             <li><a href="#216-转换为其他-python-对象">2.1.6 转换为其他 Python 对象</a></li>
@@ -628,6 +1071,70 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
             <li><a href="#221-创建人工数据集">2.2.1 创建人工数据集</a></li>
             <li><a href="#222-处理缺失值">2.2.2 处理缺失值</a></li>
             <li><a href="#223-转换为张量格式">2.2.3 转换为张量格式</a></li>
+          </ol>
+        </li>
+        <li><a href="#23-线性代数">2.3 线性代数</a>
+          <ol>
+            <li><a href="#231-标量">2.3.1 标量</a></li>
+            <li><a href="#232-向量">2.3.2 向量</a>
+              <ol>
+                <li><a href="#长度维度和形状">长度、维度和形状</a></li>
+              </ol>
+            </li>
+            <li><a href="#233-矩阵">2.3.3 矩阵</a></li>
+            <li><a href="#234-张量">2.3.4 张量</a></li>
+            <li><a href="#235-张量算法的基本性质">2.3.5 张量算法的基本性质</a></li>
+            <li><a href="#236-降维">2.3.6 降维</a>
+              <ol>
+                <li><a href="#非降维求和">非降维求和</a></li>
+              </ol>
+            </li>
+            <li><a href="#237-点积">2.3.7 点积</a></li>
+            <li><a href="#238-矩阵-向量积">2.3.8 矩阵-向量积</a></li>
+            <li><a href="#239-矩阵-矩阵乘法">2.3.9 矩阵-矩阵乘法</a></li>
+            <li><a href="#2310-范数">2.3.10 范数</a>
+              <ol>
+                <li><a href="#l2-范数">L2 范数</a></li>
+                <li><a href="#l1-范数">L1 范数</a></li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li><a href="#24-微积分">2.4 微积分</a>
+          <ol>
+            <li><a href="#241-导数和微分">2.4.1 导数和微分</a>
+              <ol>
+                <li><a href="#做一个画图工具">做一个画图工具</a></li>
+              </ol>
+            </li>
+            <li><a href="#243-梯度">2.4.3 梯度</a></li>
+          </ol>
+        </li>
+        <li><a href="#25-自动微分">2.5 自动微分</a>
+          <ol>
+            <li><a href="#252-非标量变量的反向传播">2.5.2 非标量变量的反向传播</a></li>
+            <li><a href="#253-分离计算">2.5.3 分离计算</a></li>
+            <li><a href="#254-python-控制流的梯度计算">2.5.4 Python 控制流的梯度计算</a></li>
+          </ol>
+        </li>
+        <li><a href="#26-概率">2.6 概率</a>
+          <ol>
+            <li><a href="#261-基本概率论">2.6.1 基本概率论</a>
+              <ol>
+                <li><a href="#概率论公理">概率论公理</a></li>
+                <li><a href="#随机变量">随机变量</a></li>
+              </ol>
+            </li>
+            <li><a href="#262-处理多个随机变量">2.6.2 处理多个随机变量</a>
+              <ol>
+                <li><a href="#联合概率">联合概率</a></li>
+                <li><a href="#条件概率">条件概率</a></li>
+                <li><a href="#贝叶斯定理">贝叶斯定理</a></li>
+                <li><a href="#边际化">边际化</a></li>
+                <li><a href="#独立性">独立性</a></li>
+              </ol>
+            </li>
+            <li><a href="#271-查找模块中的所有函数和类">2.7.1 查找模块中的所有函数和类</a></li>
           </ol>
         </li>
       </ol>
@@ -657,7 +1164,7 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
   </a>
   <a class="sidebar-state-tag" href="/yumo/tags/" aria-label="sidebar-state-tag-link">
     <div>标签</div>
-    <div class="sidebar-state-number">6</div>
+    <div class="sidebar-state-number">8</div>
   </a>
 </div>
 <div class="sidebar-social" ></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
@@ -738,9 +1245,9 @@ $$<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-
         window.REIMU_POST = {
           author: "yumo",
           title: "预备知识",
-          url: "http:\/\/127.0.0.1:13134\/yumo\/post\/preliminaries\/",
-          description: "PyTorch 张量、运算、广播机制、索引切片与数据预处理学习笔记",
-          cover: "http:\/\/127.0.0.1:13134\/yumo\/images\/banner.webp",
+          url: "http:\/\/127.0.0.1:13135\/yumo\/post\/preliminaries\/",
+          description: "PyTorch 张量、数据预处理、线性代数、微积分、自动微分与概率学习笔记",
+          cover: "http:\/\/127.0.0.1:13135\/yumo\/images\/banner.webp",
         };
       </script><script src="/yumo/js/insert_highlight.js" data-pjax ></script><script src="/yumo/js/tabs.js" data-pjax defer></script><script type="module" data-pjax>const PhotoSwipeLightbox = (await safeImport("https:\/\/npm.webcache.cn\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js", "sha384-DiL6M\/gG\u002bwmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF\/N6lrZi\/")).default;const initPswp = (gallery, children) => {
           if (_$$(`${gallery} ${children}`).length > 0) {
